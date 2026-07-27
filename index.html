@@ -14,59 +14,79 @@
     <div class="app-shell">
       <aside class="sidebar" id="sidebar">
         <a class="brand" href="#" aria-label="Saldo beranda">
-          <span class="brand-mark">S</span><span>saldo.</span>
+          <span class="brand-mark">CF</span><span>Cashflow<span class="brand-accent">.</span></span>
         </a>
         <nav aria-label="Navigasi utama">
           <p class="nav-label">MENU</p>
-          <a class="nav-item active" href="#"><span data-icon="grid"></span>Ringkasan</a>
-          <a class="nav-item" href="#transactions"><span data-icon="swap"></span>Transaksi</a>
-          <a class="nav-item" href="#"><span data-icon="wallet"></span>Dompet</a>
-          <a class="nav-item" href="#"><span data-icon="target"></span>Anggaran</a>
+          <a class="nav-item active" href="#dashboard"><span data-icon="grid"></span>Dashboard</a>
+          <a class="nav-item" href="#projection"><span data-icon="target"></span>Proyeksi vs Aktual</a>
+          <a class="nav-item" href="#bank-balance"><span data-icon="wallet"></span>Saldo Bank</a>
+          <a class="nav-item" href="#transactions"><span data-icon="swap"></span>Mutasi Bank</a>
           <p class="nav-label second">LAINNYA</p>
-          <a class="nav-item" href="#"><span data-icon="chart"></span>Laporan</a>
-          <a class="nav-item" href="#"><span data-icon="settings"></span>Pengaturan</a>
+          <a class="nav-item" href="#projection"><span data-icon="chart"></span>Analisis Over Budget</a>
+          <a class="nav-item" href="#history"><span data-icon="swap"></span>Riwayat Update</a>
+          <a class="nav-item" href="#bank-balance"><span data-icon="wallet"></span>Data Master</a>
+          <a class="nav-item" href="#settings"><span data-icon="settings"></span>Pengaturan</a>
         </nav>
         <div class="upgrade-card">
           <span class="sparkle">✦</span>
-          <strong>Buka semua fitur</strong>
-          <p>Dapatkan insight keuangan yang lebih lengkap.</p>
-          <button>Upgrade Pro</button>
+          <strong>Status sistem</strong>
+          <p><span class="status-dot"></span> Seluruh layanan operasional</p>
+          <button id="sidebarCollapse">Perkecil sidebar</button>
         </div>
         <div class="profile">
-          <div class="avatar">RA</div><div><strong>Raka Aditya</strong><span>raka@email.com</span></div><button aria-label="Menu profil">•••</button>
+          <div class="avatar">FA</div><div><strong>Finance Admin</strong><span>Finance Accounting</span></div><button aria-label="Menu profil">•••</button>
         </div>
       </aside>
 
-      <main>
+      <main id="dashboard">
         <header>
           <button class="menu-button" id="menuButton" aria-label="Buka menu">☰</button>
-          <div><p class="eyebrow">SENIN, 27 JULI</p><h1>Selamat pagi, Raka <span>👋</span></h1><p class="subtitle">Ini ringkasan kondisi keuanganmu hari ini.</p></div>
+          <div><p class="eyebrow" id="currentDate">DASHBOARD KEUANGAN</p><h1>Cashflow Overview</h1><p class="subtitle">Monitoring saldo, arus kas, dan realisasi anggaran perusahaan.</p></div>
           <div class="header-actions">
-            <button class="icon-button" aria-label="Notifikasi"><span class="notification-dot"></span>♢</button>
-            <button class="primary-button" id="addTransaction"><b>＋</b> Tambah transaksi</button>
+            <button class="icon-button" id="refreshData" aria-label="Refresh data"><span class="refresh-icon">↻</span></button>
+            <button class="primary-button" id="addTransaction"><b>＋</b> Update saldo</button>
           </div>
         </header>
 
+        <section class="filter-bar" aria-label="Filter dashboard">
+          <div><label for="brandFilter">Brand</label><select id="brandFilter"><option value="all">Semua Brand</option><option>FIN_MAKAN</option><option>FIN_MINUM</option></select></div>
+          <div><label for="yearFilter">Tahun</label><select id="yearFilter"><option>2026</option><option>2025</option></select></div>
+          <div><label for="monthFilter">Bulan</label><select id="monthFilter"><option value="all">Semua Bulan</option><option selected>Juli</option><option>Juni</option></select></div>
+          <div><label for="weekFilter">Minggu</label><select id="weekFilter"><option value="all">Semua Minggu</option><option>Minggu 1</option><option>Minggu 2</option><option>Minggu 3</option><option>Minggu 4</option></select></div>
+          <div><label for="departmentFilter">Departemen</label><select id="departmentFilter"><option value="all">Semua Departemen</option><option>Operasional</option><option>Marketing</option><option>HR & GA</option></select></div>
+          <button class="reset-filter" id="resetFilters">Reset filter</button>
+        </section>
+
         <section class="stats-grid" aria-label="Ringkasan saldo">
           <article class="balance-card">
-            <div class="card-heading"><div class="card-icon indigo">▣</div><span>Total saldo</span><button class="eye" id="toggleBalance" aria-label="Sembunyikan saldo">◉</button></div>
+            <div class="card-heading"><div class="card-icon indigo">▣</div><span>Total saldo seluruh bank</span><button class="eye" id="toggleBalance" aria-label="Sembunyikan saldo">◉</button></div>
             <p class="amount balance-value" data-value="Rp 24.860.000">Rp 24.860.000</p>
             <div class="trend positive">↗ <b>8,4%</b> <span>dari bulan lalu</span></div>
             <button class="update-link" id="updateBalance">Perbarui saldo <span>→</span></button>
           </article>
           <article class="stat-card">
-            <div class="card-heading"><div class="card-icon mint">↙</div><span>Pemasukan</span><button aria-label="Menu pemasukan">•••</button></div>
+            <div class="card-heading"><div class="card-icon mint">↙</div><span>Total Cash In</span><button aria-label="Menu pemasukan">•••</button></div>
             <p class="amount">Rp 12.500.000</p><div class="trend positive">↗ <b>12,5%</b> <span>bulan ini</span></div>
             <div class="mini-bars green" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </article>
           <article class="stat-card">
-            <div class="card-heading"><div class="card-icon peach">↗</div><span>Pengeluaran</span><button aria-label="Menu pengeluaran">•••</button></div>
+            <div class="card-heading"><div class="card-icon peach">↗</div><span>Total Cash Out</span><button aria-label="Menu pengeluaran">•••</button></div>
             <p class="amount">Rp 7.240.000</p><div class="trend negative">↗ <b>5,2%</b> <span>bulan ini</span></div>
             <div class="mini-bars coral" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </article>
         </section>
 
-        <section class="content-grid">
+        <section class="metric-grid" aria-label="Indikator kinerja utama">
+          <article><span>Net Cashflow</span><strong class="positive">Rp 5.260.000</strong><small>Cash In − Cash Out</small></article>
+          <article><span>Total Proyeksi</span><strong>Rp 7.000.000</strong><small>Periode berjalan</small></article>
+          <article><span>Total Aktual</span><strong>Rp 4.850.000</strong><small><b class="safe">69,3%</b> terealisasi</small></article>
+          <article><span>Selisih Proyeksi</span><strong class="gold">Rp 2.150.000</strong><small>Anggaran tersisa</small></article>
+          <article><span>Over Budget</span><strong class="danger">2 departemen</strong><small>Perlu ditindaklanjuti</small></article>
+          <article><span>Tidak Diproyeksikan</span><strong class="purple">3 transaksi</strong><small>Menunggu klasifikasi</small></article>
+        </section>
+
+        <section class="content-grid" id="projection">
           <article class="panel cashflow">
             <div class="panel-header"><div><h2>Arus kas</h2><p>Perbandingan pemasukan dan pengeluaran</p></div><select aria-label="Periode grafik"><option>6 bulan terakhir</option><option>12 bulan terakhir</option></select></div>
             <div class="chart-legend"><span><i class="income-dot"></i>Pemasukan</span><span><i class="expense-dot"></i>Pengeluaran</span></div>
@@ -83,12 +103,22 @@
             </div>
           </article>
 
-          <article class="panel budget">
+          <article class="panel budget" id="bank-balance">
             <div class="panel-header"><div><h2>Anggaran bulanan</h2><p>Rp 4.850.000 dari Rp 7.000.000</p></div><button aria-label="Menu anggaran">•••</button></div>
             <div class="donut" role="img" aria-label="69 persen anggaran telah digunakan"><div><strong>69%</strong><span>terpakai</span></div></div>
             <div class="budget-stats"><div><span>Sisa anggaran</span><strong>Rp 2.150.000</strong></div><div><span>Sisa hari</span><strong>5 hari</strong></div></div>
             <button class="secondary-button">Kelola anggaran</button>
           </article>
+        </section>
+
+        <section class="panel projection-panel">
+          <div class="panel-header"><div><h2>Proyeksi vs Aktual per Departemen</h2><p>Analisis realisasi dan deteksi over budget</p></div><div class="table-actions"><input id="projectionSearch" type="search" placeholder="Cari departemen..." aria-label="Cari data proyeksi"><button class="text-button" id="exportCsv">Export CSV</button></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Departemen</th><th>Jenis Biaya</th><th>Proyeksi</th><th>Aktual</th><th>Selisih</th><th>Realisasi</th><th>Status</th><th>Catatan</th></tr></thead><tbody id="projectionBody">
+            <tr><td>Operasional</td><td>Operasional rutin</td><td>Rp 2.500.000</td><td>Rp 2.125.000</td><td>Rp 375.000</td><td>85%</td><td><span class="badge attention">Perlu perhatian</span></td><td>Utilitas meningkat</td></tr>
+            <tr><td>Marketing</td><td>Kampanye</td><td>Rp 1.500.000</td><td>Rp 1.725.000</td><td class="negative">-Rp 225.000</td><td>115%</td><td><span class="badge over">Over budget</span></td><td>Campaign tambahan</td></tr>
+            <tr><td>HR &amp; GA</td><td>Pengembangan SDM</td><td>Rp 1.200.000</td><td>Rp 720.000</td><td>Rp 480.000</td><td>60%</td><td><span class="badge safe">Aman</span></td><td>Sesuai rencana</td></tr>
+            <tr><td>Finance</td><td>Administrasi</td><td>Rp 0</td><td>Rp 280.000</td><td class="negative">-Rp 280.000</td><td>—</td><td><span class="badge unplanned">Tidak diproyeksikan</span></td><td>Biaya bank</td></tr>
+          </tbody></table></div>
         </section>
 
         <section class="panel transactions" id="transactions">
@@ -100,6 +130,10 @@
             <div class="transaction"><div class="merchant-icon transport">⌁</div><div class="merchant"><strong>Grab Indonesia</strong><span>Transportasi • 22 Jul, 18:24</span></div><div class="transaction-amount"><strong>-Rp 72.500</strong><span>Selesai</span></div></div>
           </div>
         </section>
+        <section class="panel history-panel" id="history">
+          <div class="panel-header"><div><h2>Riwayat Update Saldo</h2><p>Audit perubahan saldo terbaru</p></div><span class="live-label"><i></i> Tersimpan di sesi ini</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Brand</th><th>Bank / Rekening</th><th>Saldo Sebelumnya</th><th>Saldo Baru</th><th>Selisih</th><th>Pengguna</th><th>Status</th></tr></thead><tbody id="historyBody"><tr class="empty-row"><td colspan="8"><strong>Belum ada pembaruan pada sesi ini</strong><span>Riwayat baru akan tampil setelah saldo diperbarui.</span></td></tr></tbody></table></div>
+        </section>
         <p class="footer-note">Data terakhir diperbarui hari ini, 10:24 WIB</p>
       </main>
     </div>
@@ -107,10 +141,11 @@
     <div class="modal-backdrop" id="modal" aria-hidden="true">
       <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <button class="modal-close" id="closeModal" aria-label="Tutup">×</button>
-        <div class="modal-icon">↻</div><h2 id="modalTitle">Perbarui saldo</h2><p>Sesuaikan saldo utama dengan nominal terbarumu.</p>
-        <form id="balanceForm"><label for="balanceInput">Saldo saat ini</label><div class="currency-input"><span>Rp</span><input id="balanceInput" inputmode="numeric" value="24.860.000" required /></div><small>Pastikan nominal yang dimasukkan sudah benar.</small><button class="primary-button full" type="submit">Simpan perubahan</button></form>
+        <div class="modal-icon">↻</div><h2 id="modalTitle">Update saldo rekening</h2><p>Lengkapi data berikut. Data tidak akan disimpan sebelum dikonfirmasi.</p>
+        <form id="balanceForm" novalidate><div class="form-grid"><div><label for="brandInput">Brand</label><select id="brandInput" required><option value="">Pilih brand</option><option selected>FIN_MAKAN</option><option>FIN_MINUM</option></select><small class="field-error" id="brandError"></small></div><div><label for="groupInput">Kelompok rekening</label><select id="groupInput" required><option selected>Operasional</option><option>Payroll</option></select></div><div><label for="bankInput">Bank</label><select id="bankInput" required><option value="">Pilih bank</option><option selected>BCA</option><option>OCBC</option><option>Mandiri</option></select><small class="field-error" id="bankError"></small></div><div><label for="accountInput">Nama rekening</label><input id="accountInput" value="Rekening Operasional" required /></div><div><label for="accountNumberInput">Nomor rekening</label><input id="accountNumberInput" inputmode="numeric" value="•••• 0822" required /></div><div><label for="dateInput">Tanggal saldo</label><input id="dateInput" type="date" required /><small class="field-error" id="dateError"></small></div></div><label for="balanceInput">Saldo baru</label><div class="currency-input"><span>Rp</span><input id="balanceInput" inputmode="numeric" value="24.860.000" required aria-describedby="balanceError" /></div><small class="field-error" id="balanceError"></small><label for="noteInput">Catatan</label><textarea id="noteInput" rows="2" placeholder="Tambahkan catatan (opsional)"></textarea><label for="userInput">Diperbarui oleh</label><input id="userInput" value="Finance Admin" required /><button class="primary-button full" type="submit">Tinjau perubahan</button></form>
       </section>
     </div>
+    <div class="modal-backdrop" id="confirmModal" aria-hidden="true"><section class="modal confirmation" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="modal-icon warning">!</div><h2 id="confirmTitle">Konfirmasi perubahan saldo</h2><p>Periksa kembali data sebelum menyimpan.</p><dl id="confirmationDetails"></dl><div class="confirmation-actions"><button class="secondary-button" id="cancelConfirm">Kembali</button><button class="primary-button" id="confirmSave">Ya, simpan saldo</button></div></section></div>
     <div class="toast" id="toast"><span>✓</span><div><strong>Berhasil diperbarui</strong><p>Saldo terbarumu sudah tersimpan.</p></div></div>
     <script type="module" src="/src/main.js"></script>
   </body>
